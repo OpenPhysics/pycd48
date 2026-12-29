@@ -108,9 +108,11 @@ Or in Python:
 ```python
 from pycd48 import run_experiment
 
-result = run_experiment("configs/simple_coincidence.yaml")
-print(f"Coincidence rate: {result['data']['coincidence_rate']:.2f} Hz")
+result = run_experiment("examples/configs/simple_coincidence.yaml")
+print(f"Mean true coincidence rate: {result['data']['mean_true_coincidence_rate']:.2f} Hz")
 ```
+
+This example config sets `repeats` greater than 1, so `result['data']` holds summary statistics plus the individual results in `measurements`. With `repeats: 1`, the fields of the one measurement, such as `coincidence_rate` and `true_coincidence_rate`, are available directly in `result['data']`.
 
 ### Example YAML Configuration
 

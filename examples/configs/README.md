@@ -8,18 +8,28 @@ This directory contains example YAML configuration files for common CD48 experim
 
 ## Quick Start
 
+Run the commands and Python examples on this page from the root of the `pycd48` repository. All paths in them are relative to that directory.
+
 ### Install YAML support
 
+YAML experiments require both PyYAML and Pydantic. Install them with the `yaml` extra:
+
 ```bash
-pip install pycd48[yaml]
+uv sync --extra yaml
 # or
-pip install pyyaml
+pip install -e ".[yaml]"
+```
+
+To add them to an existing install:
+
+```bash
+pip install pyyaml pydantic
 ```
 
 ### Run an experiment
 
 ```bash
-python ../run_yaml_experiment.py configs/simple_coincidence.yaml
+python examples/run_yaml_experiment.py examples/configs/simple_coincidence.yaml
 ```
 
 Or in Python:
@@ -27,9 +37,11 @@ Or in Python:
 ```python
 from pycd48 import run_experiment
 
-result = run_experiment("configs/simple_coincidence.yaml")
-print(f"Coincidence rate: {result['data']['coincidence_rate']:.2f} Hz")
+result = run_experiment("examples/configs/simple_coincidence.yaml")
+print(f"Mean true coincidence rate: {result['data']['mean_true_coincidence_rate']:.2f} Hz")
 ```
+
+This example config sets `repeats` greater than 1, so `result['data']` holds summary statistics (`mean_true_coincidence_rate`, `std_true_coincidence_rate`) plus the individual results in `measurements`. With `repeats: 1`, the fields of the one measurement, such as `coincidence_rate` and `true_coincidence_rate`, are available directly in `result['data']`.
 
 ## Configuration File Structure
 
@@ -176,25 +188,66 @@ output:
   json: true        # Save as JSON (full details)
 ```
 
+A relative `directory` is resolved from the current working directory, so `./data` becomes `data/` in the repository root when you follow the Quick Start.
+
 Files are named: `{experiment_name}_{timestamp}.{csv|json}`
 
 ### CSV Format
 
-**Continuous/Voltage Sweep:**
+Rates are in counts per second.
+
+**Continuous:**
+
+One row per measurement. The `time` column is the elapsed time in seconds at the end of each measurement interval, followed by one `ch<N>_rate` column per monitored channel.
+
 ```csv
 time,ch0_rate,ch1_rate,ch4_rate
-0.0,1234.5,2345.6,123.4
-5.0,1235.2,2344.1,124.2
+5.0,1234.6,2345.6,123.4
+10.0,1235.2,2344.2,124.2
 ...
 ```
 
-**Single Measurements:**
+**Voltage Sweep:**
+
+One row per voltage step. The `voltage` column is the DAC voltage in volts, followed by one `ch<N>_rate` column per monitored channel.
+
 ```csv
-parameter,value
-mean_rate,1234.56
-std_rate,12.34
+voltage,ch0_rate,ch1_rate,ch4_rate
+0.0,2.4,3.0,0.0
+0.5,15.6,18.2,1.2
 ...
 ```
+
+**Rate and Coincidence Measurements:**
+
+These files have no header row. Each row is a field name followed by its value.
+
+With `repeats: 1`, the file contains every field of the single measurement:
+
+- `rate`: `counts`, `duration`, `rate`, `channel`
+- `coincidence`: `singles_a`, `singles_b`, `coincidences`, `duration`, `rate_a`, `rate_b`, `coincidence_rate`, `accidental_rate`, `true_coincidence_rate`
+
+```csv
+counts,12345
+duration,10.0
+rate,1234.5
+channel,0
+```
+
+With `repeats` greater than 1, the file contains only the summary fields:
+
+- `rate`: `channel`, `duration`, `repeats`, `mean_rate`, `std_rate`
+- `coincidence`: `duration`, `repeats`, `mean_true_coincidence_rate`, `std_true_coincidence_rate`
+
+```csv
+channel,0
+duration,10.0
+repeats,10
+mean_rate,1234.56
+std_rate,12.34
+```
+
+The individual `measurements`, and the raw `counts` from continuous and voltage sweep experiments, are saved only in the JSON output.
 
 ### JSON Format
 
@@ -205,6 +258,6 @@ Complete experiment record including:
 
 ## Further Reading
 
-- See `../run_yaml_experiment.py` for programmatic usage
-- Main documentation: `../../README.md`
+- See `examples/run_yaml_experiment.py` for programmatic usage
+- Main documentation: `README.md` in the repository root
 - API reference: Use `help(pycd48.run_experiment)` in Python
