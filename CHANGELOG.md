@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-31
+
+First release on PyPI. Version 0.1.0 was never published.
+
 ### Added
 - `AsyncCD48` and `AsyncCD48WithReconnect` classes (optional `aioserial` dependency)
 - `CD48WithReconnect` with disconnect/reconnect callbacks
@@ -25,7 +29,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Actions CI/CD pipeline
 - Code quality tools integration (black, ruff, mypy)
 
+### Fixed
+- `import pycd48` no longer fails when `pydantic` is not installed. `ExperimentRunner` and `run_experiment` now load on first use and need the `yaml` extra
+
 ### Changed
+- License metadata uses the SPDX expression `GPL-3.0-or-later`
 - Documentation aligned with Python 3.12+ requirement, CI matrix, and current example list
 
 ## [0.1.0] - 2026-01-15
@@ -59,5 +67,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Voltage range: 0-4.08V
 - All 15 serial commands implemented
 
-[Unreleased]: https://github.com/OpenPhysics/cd48-py/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/OpenPhysics/cd48-py/releases/tag/v0.1.0
+[Unreleased]: https://github.com/OpenPhysics/cd48-py/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/OpenPhysics/cd48-py/releases/tag/v0.2.0

@@ -1,5 +1,6 @@
 # pycd48 - Python Interface for CD48 Coincidence Counter
 
+[![PyPI](https://img.shields.io/pypi/v/pycd48.svg)](https://pypi.org/project/pycd48/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 
@@ -46,7 +47,22 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
+### Install from PyPI
+
+```bash
+# In a uv project
+uv add pycd48
+
+# Or with pip, in a virtual environment
+pip install pycd48
+```
+
+Optional extras: `pycd48[yaml]` for YAML experiments, `pycd48[async]` for the `async`/`await` classes, and `pycd48[all]` for both.
+
 ### Install from source
+
+Use this to run the examples or change the library.
+
 
 ```bash
 git clone https://github.com/OpenPhysics/cd48-py.git
@@ -164,7 +180,7 @@ output:
 3. **`continuous`** - Long-term continuous data collection
 4. **`voltage_sweep`** - Automated DAC voltage sweep
 
-See [examples/configs/README.md](examples/configs/README.md) for detailed documentation and more examples.
+See [examples/configs/README.md](https://github.com/OpenPhysics/cd48-py/blob/main/examples/configs/README.md) for detailed documentation and more examples.
 
 ## Hardware Setup
 
@@ -260,7 +276,7 @@ CD48(port=None, baudrate=115200, timeout=1.0, init_delay=None, strict_mode=False
 #### Reconnection and async
 
 - **`CD48WithReconnect`**: `CD48` with disconnect/reconnect callbacks and `try_reconnect()`
-- **`AsyncCD48`** / **`AsyncCD48WithReconnect`**: `async`/`await` versions; install the optional dependency with `uv sync --extra async` (or `pip install -e ".[async]"`)
+- **`AsyncCD48`** / **`AsyncCD48WithReconnect`**: `async`/`await` versions; install the optional dependency with `pip install "pycd48[async]"`
 
 The CD48 class supports context managers:
 
@@ -297,7 +313,7 @@ For advanced users, here are the low-level serial commands used by the CD48:
 
 ## Examples
 
-The library includes comprehensive examples for various use cases. See the [examples directory](examples/) for complete code.
+The library includes comprehensive examples for various use cases. See the [examples directory](https://github.com/OpenPhysics/cd48-py/tree/main/examples) for complete code.
 
 ### Interactive Tutorial (Jupyter Notebook) 📓
 
@@ -388,11 +404,11 @@ uv sync --extra yaml  # or: pip install -e ".[yaml]"
 python examples/run_yaml_experiment.py examples/configs/simple_coincidence.yaml
 ```
 
-See the [examples README](examples/README.md) for detailed descriptions of each example.
+See the [examples README](https://github.com/OpenPhysics/cd48-py/blob/main/examples/README.md) for detailed descriptions of each example.
 
 ## Web Interface
 
-A browser-based interface using the Web Serial API is available in a separate repository: [tscd48](https://github.com/OpenPhysics/cd48-ts) (TypeScript; it supersedes the archived JavaScript `jscd48`). It works in Chrome and Edge without installing Python.
+A browser-based interface using the Web Serial API is available in a separate repository: [cd48-ts](https://github.com/OpenPhysics/cd48-ts) (TypeScript, on npm as `@openphysics/cd48`; it supersedes the archived JavaScript `cd48-js`). It works in Chrome and Edge without installing Python.
 
 ## Common Channel Configurations
 
