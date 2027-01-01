@@ -49,8 +49,8 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 ### Install from source
 
 ```bash
-git clone https://github.com/OpenPhysics/pycd48.git
-cd pycd48
+git clone https://github.com/OpenPhysics/cd48-py.git
+cd cd48-py
 
 # Using uv (recommended - automatically creates virtual environment)
 uv sync
@@ -392,7 +392,7 @@ See the [examples README](examples/README.md) for detailed descriptions of each 
 
 ## Web Interface
 
-A browser-based interface using the Web Serial API is available in a separate repository: [tscd48](https://github.com/OpenPhysics/tscd48-tmp) (TypeScript; it supersedes the archived JavaScript `jscd48`). It works in Chrome and Edge without installing Python.
+A browser-based interface using the Web Serial API is available in a separate repository: [tscd48](https://github.com/OpenPhysics/cd48-ts) (TypeScript; it supersedes the archived JavaScript `jscd48`). It works in Chrome and Edge without installing Python.
 
 ## Common Channel Configurations
 
@@ -470,7 +470,7 @@ USB devices don't pass through to WSL2 automatically. The **recommended approach
 
 ```bash
 # Install pycd48 on Windows Python
-py -m pip install -e /path/to/pycd48
+py -m pip install -e /path/to/cd48-py
 
 # Run your script with Windows Python
 py your_script.py
@@ -585,8 +585,8 @@ Excellent for teaching advanced physics concepts:
 
 - 🏢 [Red Dog Physics](https://www.reddogphysics.com/) - Manufacturer
 - 📦 [CD48 Product Page](https://www.reddogphysics.com/cd48.html) - Official hardware documentation
-- 💻 [GitHub Repository](https://github.com/OpenPhysics/pycd48) - Source code and issues
-- 📖 [API Documentation](https://github.com/OpenPhysics/pycd48#cd48-class-reference) - Complete API reference
+- 💻 [GitHub Repository](https://github.com/OpenPhysics/cd48-py) - Source code and issues
+- 📖 [API Documentation](https://github.com/OpenPhysics/cd48-py#cd48-class-reference) - Complete API reference
 
 ## Citation
 
@@ -597,7 +597,7 @@ If you use this library in your research, please cite:
   title = {pycd48: Python Interface for CD48 Coincidence Counter},
   author = {OpenPhysics Contributors},
   year = {2026},
-  url = {https://github.com/OpenPhysics/pycd48},
+  url = {https://github.com/OpenPhysics/cd48-py},
   note = {Python library for Red Dog Physics CD48}
 }
 ```

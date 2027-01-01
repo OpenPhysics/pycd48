@@ -8,7 +8,7 @@ This directory contains example YAML configuration files for common CD48 experim
 
 ## Quick Start
 
-Run the commands and Python examples on this page from the root of the `pycd48` repository. All paths in them are relative to that directory.
+Run the commands and Python examples on this page from the root of the `cd48-py` repository. All paths in them are relative to that directory.
 
 ### Install YAML support
 

@@ -27,7 +27,7 @@ uv run black --check pycd48/ tests/ && uv run ruff check pycd48/ tests/ && uv ru
 ## Project Structure
 
 ```
-pycd48/
+cd48-py/
 ├── pycd48/              # Main package
 │   ├── __init__.py      # Public API exports
 │   ├── cd48.py          # Core CD48 class and serial communication
