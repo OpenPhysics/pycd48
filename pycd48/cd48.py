@@ -375,11 +375,10 @@ class CD48:
                         )
 
             # 'E' command should return a single integer (overflow status)
-            elif cmd_char == "E":
-                if not response.strip().lstrip("-").isdigit():
-                    raise CD48ResponseError(
-                        f"Invalid overflow response: expected integer, got '{response}'"
-                    )
+            elif cmd_char == "E" and not response.strip().lstrip("-").isdigit():
+                raise CD48ResponseError(
+                    f"Invalid overflow response: expected integer, got '{response}'"
+                )
 
         # Log response for setting commands if debug logging is enabled
         elif cmd_char.upper() in {c.upper() for c in SETTING_COMMANDS}:

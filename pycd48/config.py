@@ -55,7 +55,7 @@ def load_config_file(config_path: Path) -> dict[str, object]:
                 raise CD48ConfigError(f"Invalid JSON in config file: {e}") from e
         elif suffix in (".yaml", ".yml"):
             try:
-                import yaml  # type: ignore[import-untyped]
+                import yaml
             except ImportError as e:
                 raise CD48ConfigError(
                     "PyYAML is required for YAML config files. " "Install with: pip install pyyaml"
